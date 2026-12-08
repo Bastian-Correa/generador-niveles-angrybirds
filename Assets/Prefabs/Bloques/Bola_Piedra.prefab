@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &1545705480190716561
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6480328301261720332, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 4247890294409372738, guid: 1f75dafe569e4cc3837b135fd76fa0b7, type: 3}
+    - target: {fileID: 8345262095684521436, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+      propertyPath: datos
+      value: 
+      objectReference: {fileID: 11400000, guid: 4bfead4c437042d29432e0396b9e6bad, type: 2}
+    - target: {fileID: 8345262095684521436, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+      propertyPath: estados.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8345262095684521436, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+      propertyPath: 'estados.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2221669422416922506, guid: 1f75dafe569e4cc3837b135fd76fa0b7, type: 3}
+    - target: {fileID: 8345262095684521436, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+      propertyPath: 'estados.Array.data[1]'
+      value: 
+      objectReference: {fileID: 6057704148014432824, guid: 1f75dafe569e4cc3837b135fd76fa0b7, type: 3}
+    - target: {fileID: 8345262095684521436, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+      propertyPath: 'estados.Array.data[2]'
+      value: 
+      objectReference: {fileID: 5761726143916492800, guid: 1f75dafe569e4cc3837b135fd76fa0b7, type: 3}
+    - target: {fileID: 8944156250006498830, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+      propertyPath: m_Name
+      value: Bola_Piedra
+      objectReference: {fileID: 0}
+    m_RemovedComponents: 
+    - {fileID: 3569289883469010634, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: 
+    - targetCorrespondingSourceObject: {fileID: 8944156250006498830, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8631682002108443888}
+  m_SourcePrefab: {fileID: 100100000, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+--- !u!1 &7589537655996433567 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8944156250006498830, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+  m_PrefabInstance: {fileID: 1545705480190716561}
+  m_PrefabAsset: {fileID: 0}
+--- !u!58 &8631682002108443888
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7589537655996433567}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 10.85
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 0.37

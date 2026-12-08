@@ -1,0 +1,102 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &3921833065775849215
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6480328301261720332, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 1960804606807095558, guid: aa12b5b4abca49f7b5bbc4e5cc7a9d41, type: 3}
+    - target: {fileID: 8345262095684521436, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+      propertyPath: datos
+      value: 
+      objectReference: {fileID: 11400000, guid: 4bfead4c437042d29432e0396b9e6bad, type: 2}
+    - target: {fileID: 8345262095684521436, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+      propertyPath: estados.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8345262095684521436, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+      propertyPath: 'estados.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1960804606807095558, guid: aa12b5b4abca49f7b5bbc4e5cc7a9d41, type: 3}
+    - target: {fileID: 8345262095684521436, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+      propertyPath: 'estados.Array.data[1]'
+      value: 
+      objectReference: {fileID: 4256432085570132048, guid: aa12b5b4abca49f7b5bbc4e5cc7a9d41, type: 3}
+    - target: {fileID: 8345262095684521436, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+      propertyPath: 'estados.Array.data[2]'
+      value: 
+      objectReference: {fileID: 1650992457986013789, guid: aa12b5b4abca49f7b5bbc4e5cc7a9d41, type: 3}
+    - target: {fileID: 8944156250006498830, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+      propertyPath: m_Name
+      value: Triangulo_Piedra
+      objectReference: {fileID: 0}
+    m_RemovedComponents: 
+    - {fileID: 3569289883469010634, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: 
+    - targetCorrespondingSourceObject: {fileID: 8944156250006498830, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3343762448903169949}
+  m_SourcePrefab: {fileID: 100100000, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+--- !u!1 &5353971668270805233 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8944156250006498830, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+  m_PrefabInstance: {fileID: 3921833065775849215}
+  m_PrefabAsset: {fileID: 0}
+--- !u!60 &3343762448903169949
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5353971668270805233}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 10.85
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.4145, y: -0.4145}
+      - {x: 0.4145, y: -0.4145}
+      - {x: -0.4145, y: 0.4145}
+  m_UseDelaunayMesh: 0

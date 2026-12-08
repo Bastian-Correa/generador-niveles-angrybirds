@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &122767927421505273
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3569289883469010634, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+      propertyPath: m_Density
+      value: 4.34
+      objectReference: {fileID: 0}
+    - target: {fileID: 3569289883469010634, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+      propertyPath: m_Size.x
+      value: 0.83
+      objectReference: {fileID: 0}
+    - target: {fileID: 3569289883469010634, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+      propertyPath: m_Size.y
+      value: 0.41
+      objectReference: {fileID: 0}
+    - target: {fileID: 6480328301261720332, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 5539070684611939731, guid: 41ec0ac55d24465981d33e71ce492391, type: 3}
+    - target: {fileID: 8345262095684521436, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+      propertyPath: estados.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8345262095684521436, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+      propertyPath: 'estados.Array.data[0]'
+      value: 
+      objectReference: {fileID: 4410417757982941983, guid: 41ec0ac55d24465981d33e71ce492391, type: 3}
+    - target: {fileID: 8345262095684521436, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+      propertyPath: 'estados.Array.data[1]'
+      value: 
+      objectReference: {fileID: 5189600436196539058, guid: 41ec0ac55d24465981d33e71ce492391, type: 3}
+    - target: {fileID: 8345262095684521436, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+      propertyPath: 'estados.Array.data[2]'
+      value: 
+      objectReference: {fileID: 3780146017345919213, guid: 41ec0ac55d24465981d33e71ce492391, type: 3}
+    - target: {fileID: 8944156250006498830, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+      propertyPath: m_Name
+      value: Bloque_Ancho_Madera
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}

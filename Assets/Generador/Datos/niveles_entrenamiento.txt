@@ -1,0 +1,593 @@
+# Niveles de ejemplo para la cadena de Markov (una línea = un nivel)
+# Pilas de izquierda a derecha, cada una de abajo hacia arriba:
+#   Casitas (con cerdo adentro): M madera, V vidrio, P piedra
+#   Cubos: m madera, v vidrio, p piedra    T: TNT (en el suelo o sobre otras piezas)
+#   Cerdo arriba de la pila: n normal, k casco, r rey
+#   Tras una casita: + cerdo con casco adentro, - casita vacía.  Tras un cubo: = tabla, w bloque ancho, o bola, t triángulo (solo arriba)
+#   Puente: /m al final de una pila = tabla de madera desde su cima hasta la pila siguiente (/mn: con cerdo encima)
+#   _3 = espacio de 3 pasos (0,3 c/u) entre pilas.  Después de | van los pájaros: R rojo, A amarillo y N negro
+Mn _4 vvn | RRA                              # Nivel 1
+MVk _2 T _1 P _0 mmmn | RAN                  # Nivel 2
+V _2 PMk _4 ppppn _1 Tm | ANRN               # Nivel 3
+V _4 PMVk _1 T _2 ppppk _1 mmn | RANAN       # Nivel 4
+mmmn _4 Pk _4 vvvn | RAA                     # Nivel 5
+PPn _1 T _2 V _2 ppn | NNR                   # Nivel 6
+M _2 VVVk _2 M | AARN                        # Nivel 7
+M _0 T _0 MM _0 T _2 mmmmn | RRA             # Nivel 8
+PMk _1 ppppp _1 PMk | NARR                   # Nivel 9
+V _4 PPMVr _1 T _2 ppppn _1 mmmn | RANNA     # Nivel 10
+# Niveles del juego original, pasados a mano a pilas (aproximado: solo hay casitas, cubos, TNT y cerdos)
+PP _0 n _0 MM _0 n _0 VV | RRAA              # Tres torres (piedra, madera, hielo)
+PM _1 T _0 T _0 Tn _1 PM | RRAN              # Dos torres con TNT al medio
+vv _2 n _0 mmmk _0 mmn _2 MMn | RRAA         # Hielo, montón de madera y torre de tablas
+mn _1 mmn _1 M _0 MMn _0 MMMn | RRRA         # Pirámide de postes con muchos cerdos
+ppppp _0 PVvv _0 ppppp | RAA                 # Columnas de piedra y torre de hielo
+ppk _1 PMk _1 ppk | NRRAA                    # Castillo con cerdos de casco
+pn _2 pn _2 pn _3 ppppn | RRR                # Cerdos sobre postes
+M _0 VVk _0 Mk _0 VVk | RANA                 # Cerdos con casco de obra
+Vpp _0 mmmm _0 Pk _0 mmmm _0 Vpp | RRAAN     # Castillo de hielo y madera
+Mv _0 T _0 Mv | RAN                          # Triángulos con TNT
+m _0 MMn _0 m | RR                           # Torre alta con un cerdo arriba
+# Niveles reales de Angry Birds Classic transcritos automáticamente desde video (BirdDataset)
+# Solo episodios clásicos (video < 450): los de fondos cargados traen mucho ruido. Formas: = tabla, w bloque ancho, o bola, t triángulo; / puente; T TNT y cerdos con casco (k, +) detectados con plantilla
+# Sin terreno: los cerros salían como casitas vacías al pie de las pilas; se quitaron con scripts/quitar_terreno.py (quedan 329)
+vvvwvn _0 VV-vv _0 v=vvvn _0 vn | RRAN    # 042_6yCtTCmJUcs
+ppppp _2 n _1 r _3 ppppp _3 n | AAAA    # 125_Ji0QmYDyUC8
+MM- _0 Mmmmmr _0 mmmmm= _0 Mmmmm=m= | AAAAR    # 126_U609AZyqIB8
+vvvv=vv _0 Mn _0 mm=mwmm _0 M _0 ppppp= _0 mpp=pwpr | RRAN    # 127_fq4GMIvHx70
+Ppppp _1 n _0 n _1 n _1 Pn _1 n _1 n _1 ppppp | RRAN    # 219_R3FYolW7dwI
+pppppwpw _2 mmmmmn _0 ppn _0 P+P-po _0 PM- _0 PP-M- | RRAN    # 281_uie29v7hhPc
+Tppp=pn _0 mmmm=n _0 pp=ppwpk _0 Ppp=p=/m _0 Ppwp _0 k _0 r | RRAN    # 283_ns_Xzeu06Wg
+pp=pwpmn _0 pppTn _0 P+ _0 pmmmm _0 M+mm _2 ppp | RRAN    # 289_j-c06FM-qgw
+p=pn _0 k _0 Pm _0 mmm=m=mm _0 M+mv _0 pk | RRAN    # 290_AOdw3GEclnI
+mmmmmm= _0 mmn _0 MM-M-M _0 n _0 PM-M-M+ _0 Mmm=m=mT | RRAN    # 291_e0lD3D3Lptk
+ppppm _0 P+P-ppmm= _0 Mpppp _0 P+P-mm=m= | RRA    # 292_TorLdzJdWTg
+po _2 PP+p _0 P+pm=m=m _0 M+M- _0 MP-mmk _0 pppmpm= | RRAN    # 294_DK7DsdCDFfU
+ppppmk _0 MM-P _0 n _0 M+ _0 MM-p _0 pppmm | RRAN    # 296_fo_cS0FISs4
+ppppp=m _0 ppppp= _2 ppppp _0 ppTpn _0 pppppp _0 PP- _0 pppppp | RRRAR    # 297_z70kZWcSimA
+M+mmm=m= _0 P+M-M+ _0 M _0 m=m=mmmn _0 M+M- | RRAN    # 301_6HifVzj9F4M
+M+mm=mm=m= _0 Mm _2 M _0 MM+m _3 k | RRAN    # 302_W9Qkb5v-FPI
+MP- _0 M+v _0 k _0 pppmmm | RRA    # 304_2jDUOxnhkaw
+pp= _0 PM+P+ _0 MP+P- _0 M+ _1 k _2 p | RRAN    # 306_m5_mHuf6xS8
+pTpTT _0 p=ppwpp _0 PM- _0 mmmmmm _0 mmmm _0 M+m=m=m _0 Ppp _0 pp | RRA    # 307_OcgFzy1E5wA
+vv _2 M _0 M _0 pvpp _0 M+m _0 pTvvv _1 n | RRRRR    # 446_B24b9gcrGzI
+v _4 v _3 v _1 p= _4 ppppp _1 mmmm _0 n | RRRRA    # 447_VXjPi-yiJLE
+mmmpmn _3 mmpn _2 mmmp _3 mmmp | RRR    # 002_mLybdX8gows
+Ppw _2 vpn _2 Ppwp | RAAA    # 004_UrzSQYDuRbo
+vn _4 Mm=mp _0 Pp=p=p | AA    # 006_m3cqV3bScdo
+MM-Mmm _0 Mmmn _0 MM-M _0 M _0 mmm=mn | RRARR    # 007_DhhEaZC9jlM
+MM-M-n _0 PV-V-Pr _0 VV-mmmm _0 MM-Mn _0 MM-M-M-r | RRAN    # 008_SEiWbSn5Fag
+n _1 mmmmn _1 n _3 n _4 n | RAARR    # 009_C_8RyuL2Lqw
+vv _4 Mmm _0 m=mmvm _1 mm=m=m=p=n _1 MPP _1 mmmmmm | AARAA    # 011_aLjYTbzPBH0
+ppp _1 pppppp _1 ppp _3 pppppn _1 pppppn _4 Pn | A    # 012_pdAu5DqPgiw
+mmmm=mm/mn _0 mmmm=mm _0 k _0 mm _0 m _0 ppp=p=p=p= _0 m=m=mmm _0 mmm=m=mm _0 Mmm=mpo _0 ppp=p=pp | AAARA    # 015_inBoZ4uU1nk
+m=m=n _3 m=m=n _3 m=m=n _4 ppm=m=n | RRAN    # 021__vxuAybYyx8
+vv _0 p=m=mwvvn _0 vv | RRA    # 023_1z6-0jVpjic
+pppm=vwn _0 Vvv=vw _0 pppm=vwn _4 n | RRAN    # 026_bTxigEGv0T0
+n _4 n _4 n | RRA    # 027_XRJnwwWd7ng
+mm=mwvvn _3 n _1 n _4 Vv=vmm=r | RRAN    # 030_rriTQlgCvRY
+n _1 pppvvn _0 MV- _0 ppp=pvp | RRA    # 032_VL35XXfLprU
+n _0 n _4 n _3 n _4 n | RRAN    # 033_UB_T41yueV8
+pwvvvmw _2 n _3 vvvv=v _4 n _1 pmmwvwmw | RRA    # 034_mUS472BpOdw
+ppmmm _0 MM-n _0 ppmmm | RRA    # 036_VqbYn17c_rc
+MM-pp _0 mmr _0 n _0 Mm _0 m=mm/mn _0 Mm=mm | RRAN    # 041_fpxLPr_uX58
+m _0 n _1 mmmm _1 Mmmmp=n _0 MM-MM- _0 MM-MM-n _3 n _1 r | RRAN    # 043_ZiI0lKPMvR0
+VV _2 Vvv _3 n _0 n _3 r _0 r _2 n | RRAN    # 047_wouViqepGKU
+r _1 Ppppp _4 p=p=p=ppp _4 r _1 n | RRAN    # 048_mR33driONhY
+mn _0 mmmmm _0 mm=m=mwmmo _0 mpvmmv _0 r _4 n | RRA    # 049_HZwjeTSXiio
+mmmmmm/m _0 mmmmmm _0 Pppo _0 PP-ppo _0 pppppn _6 r _1 r | RRAN    # 050_hJIV1NMKbmQ
+p=ppwpwpwp _0 ppn _3 n _4 n _1 T _4 n | A    # 051_Bel2QdMJkqg
+Pppppp _0 Mmmm=mm= _0 Pppmm=m= _0 Mmmm=m=mw _0 pppm=p _0 r | RRAN    # 052_Pfc9oJCa1xg
+ppp=p=pm _0 Pp=p=ppp _0 mpm=m=mm _0 Mm=m=mmm _0 ppppmp _4 r _1 n | RRAN    # 053_TO_ekPsb1HE
+pm _2 Mm _0 mmwm=m _0 mwmwmwmwmmo _2 n _2 pmr _2 M | RRAN    # 054_LluHKx5z7hM
+P+pp _0 pppp _0 M+ppp=p=p _0 pppp _0 Ppp _1 v _1 v | AA    # 055_HJVAGN5Lxkg
+mm=k _2 PTmmm | RRA    # 056_FORc37dohEM
+P+ _1 mm=m _3 p=pw _1 n _2 mm=m | RRA    # 058_p4mOCCPmxr4
+n _1 n _4 P+p=ppmm _0 ppppmm _0 pppp=p=m _4 n | A    # 059_0BBEoEu3ku4
+mmmmm _0 n _0 n _0 P+p= _0 ppwpwpwpwpw/p _0 pwpwpwpwpwpw/p _0 ppwpwpwpwpw _0 pppwppwp _1 p _0 p=pr _1 mm | RRAN    # 060_Qxf-NSviBCI
+M+p _0 MM-M+mm=p _0 PM-M+mm _0 mpp=pp=p | RRAN    # 061_D_I1AEe9rEM
+n _1 n _1 pT _2 r _1 n _1 p=pn _4 T | RRAN    # 062_JdHB74FG4KY
+P+Mmn _3 V | RRAN    # 063_MvNULPXUxmc
+MMp=m=m= _0 Mpm=n _0 Tpv=v=v= _0 PM/p _0 M | RRAN    # 066_3TtkI05YKo8
+Mmm _2 po _0 mmm _0 n _0 n _0 n _0 n _0 n _0 n _0 n _1 n | RRAN    # 067_0wRGZQmRnCg
+m _4 MM- _1 k | RRA    # 068_k1W5LEUcDxM
+m _1 pp _1 mn _1 n _0 Mmm | RRA    # 069_eAqhLmXckHc
+ppv= _0 M+mmv=v= _0 P+pvv=po _1 pk | RRA    # 071_WwnL3z5zZHY
+mmmmmn _4 n _4 mmmmmn _4 n | RRAN    # 072_m8z6t1p0ycg
+m _0 Pppppp/p _0 M+mmmpm _0 vv=mppp _0 VPpppp= _1 ppppp=p _1 pp=pp= | RRAN    # 073_IzxWDrdBjAw
+TTppvn _4 pp _0 p=p=T _4 Pppppv= | RRA    # 074_6oEOkCM8g9Q
+n _3 r _1 mmmm=m= _4 p=p=pwn _0 VV- | RRAN    # 075_eDIQUL94YTc
+mmmpp _0 Mp=mmpp _0 Mp=mmpp _0 p=mmppn | RRA    # 076_omvTb_3ONHI
+n _0 m=m=pppn _4 n _3 pwpwp | RRA    # 077_n6G6dWPy714
+n _0 Mp=p=p _1 mm _1 M _1 m=mm | RRA    # 078_n8cX8zEXt-I
+M+M- _0 mmmmm _0 M+M-m=m= _0 M+M-m _0 mm=p=mmn _0 m=mmmmm= | RRAN    # 079_R1jnvhePDBc
+Mpmmmm _0 pp=pk _0 mmmmm _0 ppppwpw _0 ppppp= _0 mmmmmm _0 mmmppn _0 mmwmTm=n | RRAN    # 080_NHf4Catqq9Q
+M _0 r _0 n _0 M _0 PP-pppp _0 PP-pppp _0 PP-pppp | RRAN    # 081_AUyiVJkBDzs
+p=p=mmp _2 MP-P- _0 P+n _1 mn | RRAN    # 082_-GIl4uaQ9K4
+ppn _0 V+V- _1 p=pwpwp _1 vv _4 v | AAAA    # 083_95cmFG70Q6M
+VVP+ _0 k _0 Mmppp _0 r _0 MMn _0 mmmmmm | AAA    # 084_CX0J5pz8WFg
+Vvv _0 p _4 V+vmmmpw _0 M _0 Vvmmmpw | AA    # 085_yWJ_dJ73BMM
+MM-MM _0 M+M-MM _1 v _1 n _2 n _4 vn | A    # 087_XWRQxmM2kxY
+n _0 P+n _0 n _0 P _0 vvvo _0 v | AA    # 088_01_hwH4YDWc
+Mmvvvm _3 P+pp=m=mp= _1 vn _0 Tvvvvv _1 Pp=p=m=m=p= _2 vv _1 v | RRAN    # 090_KQva5iwsatw
+pvvk _4 Mmmp=p=p= _0 mm=m=pn _4 pt _3 v | AA    # 091_LYzOO9xXMiE
+T _0 Vv _2 p=p _3 M+P- _0 pppppm | A    # 092_1dTh5WshBHc
+p=ppk _1 n _1 mvmmmn _1 mpm | R    # 093_L-j5V49tF68
+n _3 n _4 vvn _2 Vmm=m _0 V | A    # 094_aDH_P472GRs
+ppppk _1 vvn _1 pppp _1 Pmt _1 Mpmmpm | AA    # 095_NCnPHV3bO5E
+vvo _1 M _2 vr _2 Mmm=m=mm _0 p=p=p=pp=p _1 vvvo _2 vvv | N    # 097_0v6q4DB_5kE
+ppp _0 Mppmpp _0 Pmmmm _0 mmppmm _0 mmmmm=n _0 M | AA    # 098_mHIussY5xTQ
+Mmmm/m _0 Mvvm _4 n _4 MM-m= | AA    # 101_g_VYu3WVfEQ
+PPpppp _0 PMMP- _0 P+pmmmp _0 Pp=p= | AA    # 102_7yTO5SnMSgE
+r _1 Pm _3 pk _4 mmvv _1 Mm | A    # 103_4wCkQOmRrmI
+pppp _3 M _3 PP- _4 mmmr | AAAA    # 104_xaxuDzhLnEA
+n _0 m= _0 Pp _2 ppp _0 mppwp=p | AAAAA    # 105_eo6Gvtjceeo
+TTpp=m= _0 mmm _0 MM-m=pm _0 V+Mm=vm _1 mmm | RAARA    # 106_DSKSaJxrPt8
+MM+M- _0 mm _0 mmn _0 M | AAAAA    # 107_L0-eYmTcGUk
+n _1 M+p _1 M _1 mpp _4 pwppr _0 ppppp=p= | RRAN    # 108_ZShJRuoEQCU
+Vn _0 p=p=ppp _0 n _1 mmmmm _1 n | AAA    # 109_AwTrpDwGw4o
+v=vvn _2 ppppp _0 MM-m=m _0 MM-m=m=m=m | AA    # 110_Ehqe06taOZ8
+P+ _0 P _0 M _0 mmmn | RRAN    # 111_DYfFflCNNlo
+mmmmn _0 Mpm=m=m _0 vvvvv _0 mmvvv _0 M | AAAAA    # 112_mjECXmjYlYk
+ppr _0 vmmmm _0 M _0 P+ _0 MV- | A    # 113_8_-zFBZIZok
+M _1 pm=m= _0 PP-Tm=p=p= _0 PP-m=n | AA    # 114_fysPtFpnXDY
+P+p/p _0 ppwmppv _0 ppwmmm _0 ppp=pmm _0 pppmT _0 MM | R    # 115_hj5riv-gSfk
+m _1 M+m _0 P+pv=v= _0 p=v=v _0 vvv | AA    # 116_H2HwQgouxVw
+Mmpt _0 M+pt _0 ppt | AAA    # 117_CrVLGkMfhxw
+V+v _0 mvvp | RRA    # 118_kOv54H-aH3s
+n _0 MM | RRA    # 120_FUa54YZSycQ
+ppppp _0 p=r _0 p=n _0 Ppppp _0 p=p=v=v=r _0 n | AA    # 121_22pIupgCqGc
+pppn _0 vvv=v=p _0 Vv/v _0 vvv=v=v= _0 pp=p=pp= | AA    # 123_U6kPwHSUgbo
+mn _4 k _1 n _1 PPP-p _0 PPP-P- | RRAN    # 124_lzYJUwA7Xp8
+Mmmmmm _1 n | AAAAA    # 129_CTAn8SQVwKU
+ppmppp _4 PP+ _0 P+mppp | AA    # 130_aYvf2qGI4og
+p=p=k _4 p=p=pn _0 mmmm=m= | AAAAA    # 131_1r-LrCsQTwk
+M _0 mmmmm _2 T _4 mmn | AAAAA    # 134_pzurijcb4Lw
+MPP-P- _0 MV-V-M _2 pk | AAAAA    # 135_ioU17g8GR8A
+p=ppp=p=p= _0 pppppn _1 r _1 n _1 n _0 v _2 r _2 v=vvv=vn _0 VV-v=vv | AAA    # 136_M38IfaKI9Lc
+r _4 M _4 MM | RRAN    # 137_i0DIePpgCD8
+Mmmmmwmw _0 Mm=mmm _0 Mmmmm=n _0 mmmm=mw _0 MM-m=mwmwm= | RRAN    # 138_vZ4eO9q6KoY
+n _4 n _4 mm=m=m=m _0 MM-mm _1 n _1 n | RRAN    # 139_Xc4ro63xgpA
+vvn _2 n _3 VV- _4 pk _2 p=pwpwpw _1 Pp=p=pp=p= | RRAN    # 140_t34-BwFjtXc
+m=m=m=mmn _0 m=m=m=mm _0 M _0 mm= _2 v | RRA    # 142_ITyJJQIDPQw
+MM- _0 MM-m=m _0 Mmwm=mm _0 Mmw _0 mmm=vn | RRAN    # 145_W5-upKhGBJ4
+Mn _0 Mpp _2 ppk _0 vvvvvn _0 p=p=pn _1 m _3 v=vv | RRAN    # 148_NDvBvmYd7I8
+m=m=vn _0 n _0 Mm=m=m=vv= _0 ppp= _0 MM-p=vvv | AAAAA    # 149_89-IcskA_OM
+Mmmmpp _0 MM-mwmpp= _0 MMM-P- _0 MM-pp=p= _0 MP- _0 r | AAAAA    # 150_XZHw-QNVQyM
+n _0 n _0 Mn _0 TT _0 Mmmmmm _0 pp _0 TpmTT | A    # 151_SqADjAv3Xug
+p=p _4 p=p _4 ppk _4 TTpwmvv _0 Mpv=v=vv= | A    # 153_7m201IBNkes
+Pp=pp _0 PP _0 PP _1 P+P _1 p | RRAN    # 155_FbTcjCg_FhQ
+pppmmn _1 MM- _0 VM+m _0 Pn | RRAN    # 156_TJcNZB8j_Ig
+ppp=pp _0 VMM+ _0 P+PPpp | RRRRR    # 157_9bnS2CETAVE
+VMmm= _0 Mmm= _2 n _0 p | RRAN    # 158_GtlxsB4-eKQ
+Mppp _1 n _2 Mppp | RRA    # 159_6hF4sy4zPj4
+ppmn _0 n _0 n _4 vvvr _0 vvvvv | RRAN    # 160_gbHCOpW5evE
+mwv=v=vv _0 mwv=v=vn _0 MM _0 n _0 p=ppp=p _0 PPpppp | R    # 161_9eJ9hDKoPrQ
+v=vwvwv=v _0 Vvvvvr _0 MVvvvm= _0 MV-V-M-n _0 MVV-V-r | RRAN    # 162_3VFk28AilZA
+Pmmp=p=p _0 Ppppp _0 Mmmm=pp _0 VV+v=pp _0 v=vwpwp=p= | RRAN    # 163_1DwulqPDzX0
+n _3 pppT _0 pppppn _2 n _6 v | RRA    # 164_hne1j7qnAPc
+mpn _0 ppppn _0 P+ _0 p=p=n | RRAN    # 165_Hs3f_R6TCYo
+n _0 Mmmmm _1 mmmT _1 pn _0 Mmm _1 TTT | RRAN    # 168_5-4IkLcIFmY
+vv=v=vvn _4 pn _1 p=n _4 TT | A    # 169_QT0AkzxqVzo
+m _0 mm _0 M _5 m=m=n | RRA    # 170_JWv7Kb9kIRo
+mvv _0 vp=vn _2 Pp=p= | RRA    # 172_uuUwwzKmaf0
+mmm _1 m=m=r _2 Mmmm=m= _0 MM-M- _0 mm=mmmm | RRA    # 173_C-zytn7Il9M
+vvvvvn _0 vvvmmm _0 mmmmmm _0 mmmvvm _0 mmmmmm= _0 mm=mmmr _2 ppvwv=vv _0 pp=pwvvmw _0 p=pwvm=mm= _0 p=pwmw _2 n | RRA    # 174_Zj7Ur4M9EJY
+mw _0 mmm=mm _0 m=m=pwm=mwm _2 mm=m=mn | A    # 175_CWhbTvGBOG0
+vwvwv=vvv _0 vvwvvwvwv _0 n _0 vvvwvwvwn _0 vvv=vvwvw _0 vv=v=v=n _0 vvvv=v=v | A    # 177_xJhAuCqk_Xk
+PPM-M- _0 ppppmm _0 PPP-p _0 mppmmp _0 mmmmmn _0 mmpppp _2 n _1 n | A    # 179_0SKEk_2oGt4
+n _3 n _3 mn _4 m | R    # 180_AbyGQE2SpIc
+P+pp _0 Mmmmm=m _0 MM-M+mm _0 mmm | A    # 181_h5bw8E2VRT4
+n _4 pwpwpwpwpw _4 Mmm=m _0 p _0 mm=mwp | A    # 183_SVCaTrlYYo8
+m=p=mn _0 M _0 mm _4 r _2 m=m=m=mmm _1 mwmwm=mm | RRA    # 184_Fh84xQYDNtM
+M+M- _0 M+ _1 mm=ppp _0 mp=p=p=p _0 mm _0 m=mmmmm= _1 mmmmm=m= | AA    # 185_-HcchrmzDxk
+ppp _0 P _0 PPpp=mn _0 PP- _0 mn _1 Pp=pp=p _1 mm=m=m=m=m= _0 pppp | RRAN    # 186_5qwgnKmqOlo
+p=ppwmm _0 M+MM-V _0 M+MM-mm _0 vm _0 Mmp _0 ppppn | AAAA    # 188_sUNsC1W-G_s
+m _1 vvvv=vwn _0 vv=vn _0 mm=vmn _1 Tvvvm _1 PM-M _2 v | AAAAN    # 189_dKvJo1oV6MI
+pm=m=ppo _0 MM-M-M- _0 pppmp _0 PMM+mm=m= _0 Pppmmp _0 vvv | AAA    # 191_pZCSmHBnAlE
+mmmmmm _0 M _0 PM- _0 v=vv=vpr _0 v=vvwvwv= _0 vp=ppmm _0 MM-Mm=m=m= | AAA    # 192_wsMiQ5UgGEE
+vpp _2 PP- _0 pmmmvk _0 m=m=mv=vm _1 v _1 v _0 v | A    # 193_R8ceVKmXeJw
+mvv _2 n _2 Mmm=m _0 M _1 Mv _2 vv | AA    # 194_AYoZjyFsoC8
+PP-M- _0 Pn _0 MM-Mmm _0 P+M-mv _0 vv | AAAAA    # 195_KAusF0RwyyQ
+vvvm=n _0 vvm=m=mp _0 M _0 p=pppp _0 Pppm= _0 M | AAAAA    # 196_SvgOnKrVIF4
+M _2 mmm=mmn _1 mppppn _0 Ppp | AARAA    # 197_7kDPeeVop94
+vvvvn _0 ppppp _0 Ppp= _0 pr _0 vvvm _0 vvvmT _0 m=m=mmmm | RR    # 198_GBjXTDcFuQ4
+Mmmmm _0 m=m=mmm _0 Mm=m=Tmn _0 Mmm | R    # 199_y1KAFOeiRfI
+P _2 mmmmn _0 Mm=m=mm= _0 Mmmmm=r _0 v=v=vvvr | AAAA    # 200_6TXTdgVakWY
+v=p=p=p=pw _0 vvvpv= _0 M _0 p=p=p=pp= _0 n | AAAA    # 201_YVGmT4qExU0
+PP-mmm=m= _0 PP-mmmm= _0 Mmn _0 M+mmp _0 MM _0 p=p=pppp | RRAN    # 202_sZPzcZDjVrw
+P+P- _1 P+P-PM _0 p=p=ppn _0 Mmmmp | AAAAA    # 203_fJgs6C-5iyc
+Vv=vvvv= _0 Mm=mmm _0 mp=p=p=mn _0 MMm=m=m _0 Pppppm _0 ppmmmp _0 Ppm | A    # 204_kKNY7aGIGt8
+PPpppp= _0 mvvmn _0 mmmm=m= _0 m=mmmm | AA    # 205_fRbbXvMqC0I
+m=m=mmm _0 mm _0 r _0 MM-M- _0 Mm=mmmm _0 MM-v=v=v | AAAAA    # 206_sKh_GJMTHoQ
+mmmmm _0 mm=mmn _0 MMM-mm _0 Mmmm _0 vTm | A    # 209_H6IJYbmj5kQ
+PM-mmn _0 PMmm _0 m _0 mpmmmm _0 mwmwm=mr _0 mppmwmw | AA    # 210_CfU4TYpKxYc
+ppppn _0 M _0 n _0 m=mmwv=n | ARAR    # 211_j9aMo-4GtJg
+P+M- _0 mmmm=m _0 vppm=r _0 PP-p=pmm _0 mmmp=m | RRA    # 213_WtADN5-957o
+pppn _1 mm=m=mm _0 PM-mmm=n _0 Pmp _0 mmmp | AAAAA    # 214_aGXznLz31Us
+m=m=mpm _0 mm=mmm _0 M+M _1 ppn _1 mmmv=vn | AA    # 215_oWvI_MYL2OY
+p _4 Mm=m= _3 n _1 n _4 MM-vvv | RRAN    # 216_RGyYEHcuT8I
+mmmm _0 MMmmp _0 mmmm=mn _0 mmmmmn _0 mmmm=m= _1 mm=mm=n | RRAN    # 217_qYYdNg59rX8
+m=mm=m=n _0 m=mm=mn _0 m _0 pm _0 mmmn | RRA    # 220_ROYHgiy9Be0
+p _1 Mm=p _2 Mp _1 MM+ | RRAN    # 221_0459ZO_3CN8
+ppppvwv= _2 pppm=mr _0 pppmmm _0 p=p=m=m=mn _0 MM-mmm= _0 mm _0 Pn _3 Tv=vwvwvwmw | RRAN    # 222_vT5D0i4A-6M
+n _1 m _1 Mm _1 T _1 n _1 T _1 T _1 v _0 vvv _0 vv _1 vv _1 vvv | RRA    # 224_2jnZgyF4EA0
+Pppppp _0 Pmmmm= _0 p=pppp _0 mr _0 p _0 MM-mm _0 mTmmmm | RRAN    # 225_hQDJzP_8McQ
+MM-mm/m _0 MM-mm _4 MM-mm _2 MM _1 m=mmn | RRAN    # 226_5CDEjRg--tY
+mmmm=m= _0 mm=mn _3 n _4 mm=mn _1 ppp | RRA    # 228_iyDYtiei5No
+mmmmm _0 m=m _0 mmn _0 Mmmmmm _0 Mmmmm=m= _0 Mmmm | RRAN    # 229_-hf5TOsizbs
+P+pp=mp= _0 m=m=pp=k _0 pp=mp= _0 PP-P _0 pppp | RRAN    # 230_04CN6u_JBPg
+r _0 Tppppp _0 Pppppp _0 Ppppp= _0 MMppppw _0 M _0 m=mn | R    # 231_6K10PTZCSSw
+mm _1 M _2 m=m=m=mn _1 Mmmmmp= | RRA    # 234__II7fCSzwdI
+k _1 mm | R    # 237_RtqCW-qKEHA
+mm _1 mm _1 Mm _0 mmm=vv _0 MM-n _2 Mmm | RRAN    # 241_dTv3H-O_h2I
+mm=m=m=mn _0 MM-mmm=m= _0 MM-m=m= _0 mmmm=m=n _0 pppppn _0 M _0 Mr | RR    # 242_pum4qbBgPls
+n _0 vvvvvm _0 vvvvvv _0 vvvvvm _0 mm _0 vvvvvm _0 p=pp _0 MV _0 MMM- _0 m=mmmm | RRAN    # 243_kLRZa9oIy6w
+MM-M+M- _0 M _0 M _0 MM-MM- _0 MM-MM- | R    # 245_Nb5U8sNER18
+m=m=mm=mn _0 MMM-M _0 Mmm=m _0 MT _0 M+MM _0 MM-mm | RRAN    # 246_5rNyKmZukus
+n _0 m= _1 m=m= _1 Mm=Tpm= _0 Mm= _1 m=m= _1 Mmm | RRAN    # 248_iIkh8rpV8jU
+mm=m=mm= _0 mmmmm _0 mmTmm= _0 M _0 MM _0 n | RR    # 250_CPyeTOBOfV0
+m=m=mmm _0 mmm=m=m _0 mmmm=m= _0 MM-mvk _0 MV-vm=n | RRAN    # 251_9EE1fffFSG8
+mppp _0 m=mmmm _0 P+mmmm | AAA    # 255_4cHz9kU8HFc
+M+ _0 mm=m=m=v _0 Vvvm= _0 Mvv _0 ppppm=m= | RRA    # 256_TioL-uNF58k
+mn _4 pp=pwpp _3 mmmpp _1 m | AA    # 257_DJbYgmUFgiA
+n _2 mwm=T _2 vv _2 M+r _3 m=m _0 p=pwp= | A    # 262_AGBvdGuvLrE
+mmm=n _0 M _2 m _3 M+k _4 m _1 m | RRAN    # 263_IaH0fGrddDs
+p=pppp _0 P+pp _3 mmm | AAR    # 266_E8RYlt1ZJos
+vp _0 V+T _3 P+V | RRA    # 267_cqMAwNIuIWE
+M+M+ _0 p=ppwpwpwp _0 M+ _0 ppmmp/p _0 P+ _1 m=ppm=m=k _0 mmmmm= | RRAN    # 268_i7BIbomfdGA
+v _0 M _0 PM _0 P+mm _1 Mm=mm | RRAN    # 269_htJq9QSErrU
+m _2 k _1 k _1 n _0 n | RRAN    # 270_1wK2qhvt2cc
+mm _2 M+M-Mm= | AAA    # 271_Fa3okYxk1Sg
+ppp=pm _0 P+ppm=m= _0 MP-P+ _0 P+ | AA    # 273_XOZxxo3dgo0
+mmmmk _4 mmm | RA    # 274_fVSadTlcWg8
+m _4 p _2 P+m _0 P+m _1 M+pm | A    # 275_B338oc_Lw1M
+vvvv=vv _0 M+ _0 mmmv=mm | AA    # 276_YJYBJrc6Rus
+Pp _2 M+mvm _0 MM-m | RRA    # 278_6Il7Q_bviWM
+ppo _0 ppp=ppp _1 m=m=n _2 pwpwpwppm _0 M _0 m=m=mmmm | RRR    # 279_63XsS1N51ao
+ppppp _0 pppp=pw _0 p=p=mwmk _0 pmmpp _0 P+ppk _0 pmmpp=p= | RRA    # 282_kMntyW6K4tc
+p=pp=p=pwpw _0 ppppp=p= _0 ppppk _0 P+P- _2 ppppp=p= _0 pp=p=p=pp | RRA    # 284_xK09EcPN5xY
+ppp _0 Mmm=m=k _0 P+ _0 M+ _0 p _1 mp _1 k | RRAN    # 285_9qJIOP12Tkg
+m=m=ppT _0 mmppp _0 m=m=mp _0 TT _0 mpppn _0 M | RRA    # 287_bB_j-1fQ35w
+p _4 Mm=m= _0 M+V- _0 P+MVmv _0 PPmvmm | RRAN    # 288_EI3axr7LfFs
+p _1 mm _2 mn _2 pppppn _2 mk _1 P+ _1 ppppp _2 m | A    # 293_s5C2IlsR7Zs
+m _3 m _1 MMmmmm _0 M+v=v= _2 n | AA    # 295_CxUuF8dmSC4
+V _0 M+V-M _2 ppp | A    # 298_pF2bZQNuTrc
+mp=ppp _0 p=ppppp _0 Ppppp=p= _0 k _0 mmwmn _0 Tp=po _0 mmk _0 ppo _0 p | RRAN    # 299_qn3LsoC0GLg
+p _4 PM-p=p=p _0 PP-P-p= _0 P+MM-M+ _0 P+ _2 p | RRAN    # 300_3NLwypD7yN8
+m _4 Tm _0 Tp _0 ppppk _0 Tppp=n _1 ppppn | A    # 303_Ik-OvVUTiyQ
+pwpppp _2 Mm _0 n _0 VM- _0 MM-mo _0 mppmpp _0 ppp | RAAA    # 305_Rvy-U4ATlm0
+ppp=p= _0 M _0 mm=m= _0 Mm=m=m _0 mmmr _0 mmpn | A    # 308_IPqhjZmdDtc
+n _0 v _0 n _0 MM-mm=m= _0 VP-P _0 mmmmmn _0 vvo | RRAN    # 311_-5e1Zc7ctIQ
+mmp=p=v= _0 vvp=p=n _0 vwv=mp=p= _0 vwv=mp=n _0 mmmmmm _0 r _2 vv | RRA    # 312_CuFH5IM8VzE
+v=v=v= _2 Mmmmvt _0 Mmm= _0 Mm=m=v _0 n _1 vv | RRAN    # 313_acCwzkCp3W8
+pppppp _3 vwv=vw _0 vw _0 Pv _0 vp=pppp _0 vvpppr _0 vpp=pn | RRA    # 315_dJJyWL7BBJw
+V _0 v=vp=p=n _4 mmvn _0 vv=v= | RRA    # 317_YTKkEhMW_fw
+Mmmmm _0 Mmm=m= _0 PP-Vm=m=n _0 mmmm=n _0 vv=v | RRAN    # 319_VmogBSXNPbc
+mvwmppr _0 mv=v=mpn _0 n _0 Vvwvmmm _0 vwv=mmp _0 vvmmn | RRAN    # 320_P3krEafcZ1M
+vw _0 P _0 PP- _0 vvvr _0 vvvv=v=v= _0 PV-P-P- | RR    # 321_SrDRQiBI9sI
+M+ _0 n _0 vvmmmn _4 vwvwv= _0 vv= | RRA    # 323_aTZXn0OgER0
+m=pv=v=v= _0 M+MM- _0 Mmn _4 p _2 p | RRAN    # 324_UJz0kSe3bRw
+Mpmp _0 mmmn _0 Mm=m=m _0 mmppmm= _0 MM-mmmm _0 mppmm _0 mmmm | R    # 327_yVbCJm1cqo4
+MV-vv=vv _2 Mmmvv _0 mmm=m=m=v _0 pmmppn _1 v=v= _0 mm=v=v=v | RR    # 329_AfaLG9Y-9cc
+pmmmmm= _0 Mr _0 v=v=v=v=p=n _0 ppmmmm _2 p _0 m=m=m=ppp _0 Vvwv=v | R    # 331_5NKcG-yeY0Q
+mmmmmw _0 mmmmm _0 MM-M- _0 mmm=v=v= _0 Mmm=m=m _1 mmp=p=p=n | RRA    # 332_PpgH2p653C0
+pwpmmmm _0 mmmm=mwm= _0 mpp=m _0 vvvv=v=n _0 MM-n _0 mmmm=m=m= _0 mpp=m=m=n | RRAN    # 334_Ob_lSsY-QA0
+n _0 mmm/m _0 mmm _0 mvvvv _0 Vvvvmp _0 M _0 mmmppm _0 MMmmmm= _0 mmmmmwm= | AR    # 335_sbPBXztkM1Q
+mm=m=m=mm/v _0 vv _0 mmmwm=n _0 mm=mmm _0 MM-Vvv _0 Tmmmmm _0 Mm=mmwm | AA    # 336_X9VwYHxQvNc
+P _0 mpp=mmn _0 m=m=m=m=m=n _0 Mpppp _0 mmpmn _0 mmppmn _0 Pmmm= | R    # 337_aAKXSqYXdAw
+n _3 n _3 n _2 n _4 T _4 pwp | R    # 338_Vd07UzAeYPg
+n _1 ppmmm _0 MM-M _2 pp= | RRA    # 339_v2j6iA2WpMw
+Pp=pwp=pp _0 P _0 P _0 P+ _0 pppp=p | RRAN    # 340_qpFXo-K0hYI
+VM- _0 MM _0 ppppp _0 m _0 m _0 m _0 n _0 MP-p | RRAN    # 341_jHcXO0w_i8k
+Pn _0 PP-P-P _0 pp=p=pn _0 ppppr _0 Ppp=pw | RRAN    # 342_6KvqsBRliRE
+pppppp _0 PP-m=pp _0 r | RRA    # 343_ntfRXByFKQg
+p _1 m _1 p _4 P+v=vp _0 VV _0 ppvm=vv | A    # 344_HYb6uMah-JM
+M _0 ppmpmp _0 MP-po _0 Mmm _0 Mn _2 mmmm | RR    # 345_Zn7e0aVXJGU
+M+v _0 Mvmm | R    # 346_wJKBqtwCROE
+PPm _0 Mpmmm _4 vv=vmn _1 ppmm=m=n _0 pmmm=pm _1 mTm= | AA    # 347_YNy4U33q4OU
+P+ _4 Mm=r _0 ppmpm | RR    # 348_QCCaNvQbjkA
+pp=pmmm _0 m=mwmmp=p= _0 Mmm _0 Vv=v=vvv= _0 p=v=n _0 Mmmv _0 mm=mmmm | RR    # 349_SM_BHlCc128
+ppn _0 pmmpmv _0 mmppp | A    # 351_fqlFqqTYOwA
+M _0 mmm=m=mm _0 ppppmn _0 MMm _0 mm _0 M _0 ppmp=p=p | RRAN    # 352_0DqCuDD899w
+mmm=m=v _0 mmmmn _0 pmmmm _0 Pn _0 PV-v=v=v | RRAN    # 353_f85OiuU_AsY
+m=m=mmm= _0 m=m=m=mm _0 M _0 m=m=pmn _0 mmmmn _0 m=m=m=mm=m | ARRRR    # 354_0qYiafB6JqU
+vvv=vv _0 P _0 PP-M- _0 PPM-n _0 pmppp _0 m=pwpppn _0 vv=v=vvv | RRRRR    # 355_cd7mE8BMJdM
+m _0 n _0 mm=m=m=m _0 ppmmn _0 PpT _0 mmpvvv _0 mmm _0 ppm=m=n | RRRRR    # 356_WQaqpohbe98
+mmpm _0 P _0 Mr _0 M _0 pm=m=m=p | RRRRR    # 357_WQ9azfQSS1E
+PM+k _2 mmm= _0 pm=m=mvn _0 mm=p | RRRRR    # 358_gGTbj3XUds4
+m=mpm=m= _0 Mmm=m=m _0 mmm=m=n _0 mmmm=m= _0 mmm=m=m _0 m _0 m=mm | RRRRR    # 360_YT4kZVgb92Q
+mm _1 pp=p=p=k _1 Mmmmm _3 M _0 MM | RRRRR    # 361_I3rs8RRpeY8
+MP _0 m=pmn _0 M _0 PP _0 m=m=mm=p | RRRRR    # 362_QI--sNBr4Ag
+m=p=p=n _0 mmpm=p _0 mmmpp _0 m=mn _0 m=mm=mmm= _0 mmm=m=m=m _0 mm=mmmm= | RRRRR    # 363_T_ojkiGMTz4
+MM _0 Pp _0 m= _2 mmn | RRRRR    # 364_304EdkBkO5c
+n _0 r _0 mm=m=mm= _0 mmmmm _2 mm=m=mmn _0 mm=m=mm=m= | RRRRR    # 365_QKIUw9OCZ0M
+PV- _0 v=vpn _0 mmm=mm _0 mmm _0 ppp _0 mmppp _0 mm=mwm=mn _0 mmmwmwm=m | RRRRR    # 366_iULrBQ-mE1c
+mmmn _0 mpmmn _0 Mmmm _2 mmmw _0 n _0 m=mm=m _0 m=mpmmp | RRRRR    # 368_47YPQ1l4MD8
+Mm _3 Mn _0 MM- _4 m=mmmn | RRRRR    # 369_3N2gJS3qoTs
+mmmmmn _1 n _1 M _1 n _1 Mn _2 mmvmmr | RRAAA    # 370_VSDDpehslN0
+mn _0 mm _0 M+M- _0 pppppp _0 mmmppp _0 mmmmwm _0 m=mm=n | RRRR    # 371_5zRnA-oLXbI
+m=m= _0 v _0 MM- _0 mm=mn _0 M _0 vvvmmn _0 mmn _0 m=mn | RRAAR    # 374_pwt-mhMNv58
+n _0 m=m=mn _0 m=m=pn _0 Mmm _0 MMm=mp | RRRRR    # 376_sqk9Egusqqs
+m _4 m=m=mmmp _4 mm _4 mmp=p=pk _4 m=m=mmpp | RRRRR    # 377_2H-JiojRH8M
+pppppr _4 ppppn _0 n _4 pppppp _0 pppppr | RRRR    # 378_mMwp2UWane4
+pppn _2 Pp _2 P _2 pn _2 pppn | RR    # 379_qDRx65ql5lc
+VV-r _0 M _0 MM- _0 M | RRRRR    # 380_yX_jr87Xh-E
+MM- _1 Pp=pp _0 p=p=n _1 Mmn _0 v=vwv _0 mvm= | RARAR    # 381_MTrYf6INero
+V _0 PV-V _0 VVv=m _0 n _0 m _1 mm | RRRR    # 383_8f1LmFIfKvY
+v _1 v _1 vv _1 vv _1 n _0 V _0 Vv=v=vv _0 Vv=v | R    # 386_YSOV1zg1h4A
+pp _0 ppppvv _4 pp _0 pp _4 p=p=p=m=m=r _0 p=p=p=mmm | ARR    # 387_xCnipyqheJA
+Pp _0 pvpppm= _0 MMVVk _0 mmmmmm _0 P | RRAN    # 388_DgGzSiXxIDM
+vv _3 Mpp _0 PV _0 VV- _0 vpvvn _4 T | RRA    # 391_qpkzl03HDlE
+n _0 n _0 vvvvvr _0 n _0 n _0 vvwvwvvn _0 vvvwn _0 ppwpwpwpwp= _0 mmn _0 mmmn _0 m=m=mmm=m= | A    # 392_BQPCqrBIiRw
+MMr _0 Mn _0 p=mmTT _0 p=m=mmm _0 p=pp=p=p= | RRN    # 393__Qkeh3eBqaY
+ppmmp _0 mmmp=p= _0 mmm=m=p _0 Mmn _0 PM- | RRA    # 396_hv2Ctyh272k
+ppmmmn _1 ppmmpm _0 mmmmn _0 mmmmm _0 mmmmmk _0 M+Pmmm | AAAAA    # 398_RyzhS0Kk2wY
+mmmm=mn _0 m=m=m=vvn _0 r _0 M _0 Mn _0 ppppp _0 ppmmmn _0 ppp | R    # 399_xdHCh1P_6tY
+p _0 pp _2 ppp _0 Pv _0 vv=v=v=n _0 m=m=n _0 M+ | R    # 401_VJdknSjts9Y
+Vr _0 V+vv=vv _0 V+vv=vr _0 Vr | RRAN    # 402_5FVui3HsGQo
+pppmn _0 ppppp _0 V _0 Ppmn _0 MM-n | RRAN    # 403_cIzvRq6NSZc
+vv=mmm _0 MMmo _0 MV _0 Vr | AA    # 404_MjcZQtPI-yk
+n _0 P+n _0 p=p=mmmm _0 p=p=mmmp _0 ppppvv _0 r _0 p=p=ppwmp _0 p=p=T _0 pppppp | A    # 405_EcmRkrVAFUc
+p _1 n _1 mm= _4 T _0 M _3 p=p=pppp | RRA    # 407_WIeiEvgbbQQ
+pppwpvv _3 pmwmm=m _0 MM-MM- _0 pppmmt _3 pppppp _0 n | RRA    # 409_1bemKyWSXJo
+p=v _0 p= _0 p=n _0 pmmpp | RR    # 410_OV59d3fIk4E
+MP- _0 MM-mp=p= _0 PPPM- _4 m _1 MP+TT | RRAN    # 411_tCZYT-jL5wo
+p _0 p _0 p _2 pwp=p=pp _0 MM-r _0 Pppwvn _0 pwp=pn _0 ppm | RRAN    # 412_mUU0kpDIsAo
+v _4 n _3 PV-vv | AA    # 413_irdFCNQkb-I
+mmmn _2 M _0 MMMn | RRARR    # 414_AX2Q--4lu-4
+Mm=mmo _0 ppppm _0 P+P- _1 Pppwp=pp _0 PM- | RRRAR    # 416_YStHA8kPqA8
+MMM- _0 m=mmm=m= _0 Mm=m=m=n _2 m=m=m=m=m=n | RRRRR    # 418_WO3fRRodiGA
+mwmvn _2 vvv _0 mmm=m=vr _0 mmmvvv _1 mmmm=mn _0 mmmm=mm _0 V _0 mmm | RRRRA    # 419_xBogwZhhwJM
+Pv=v=v _0 Vn _1 PMMM- _0 Vmmmmm | RRRRR    # 420_5d34aYCvLRQ
+mmmmmm _0 Pmppp _1 ppp=p=n _4 mn _1 n | RRRRR    # 421_rIaQ3cOF2zA
+p=pwpmm= _0 P _0 M _0 pwpm=vwr _2 pp=ppmm= _0 mmmmmn | RARRR    # 425_knWN6jT1x7A
+T _4 n | RRRAR    # 426_DYyP12QC4tQ
+M _3 n _2 PP+ | RRRRR    # 427_RfrOAequk6I
+VVV-vwv _0 Vvvvv _0 VV-n _0 PVV-vw | RRRRR    # 428_neH8xqR3ndk
+pppppm _2 k _1 Mm=m=n _0 MMm=m _4 mpppT | RRRRR    # 429_4mRqajBiftY
+ppn _1 M | R    # 430_TxcjcNH_mx4
+M _0 M _2 m=m=mmmn _0 M _0 V | RRARR    # 431_FGztuBzyMxg
+mvvv _3 mmmmmm _0 pmmmm=m= _0 mmmmpp _2 V+ _0 m=mmvm | AARNA    # 432_ZttLAI5DpHA
+mn _0 n _4 Mm _2 m | RRARA    # 433_Kt--NIp-erk
+vvn _0 Vv=mm=m _2 V _0 mmv=v=v | RRA    # 434_k31T_I1avyY
+Vvvk _0 Vn _0 VV-P _0 P+p=p=mp= _0 M | RRRRA    # 435_pCWxPDJvOBY
+vvv=pr _0 vvv=vvm _0 ppmmp _0 mmmmT _0 P _0 v=v= _1 vmm _0 MM-v=v | NAAAR    # 438_-LMcyizLJq4
+p=pm=pmm _2 PM-p _1 PMmmn _0 PMmm=m _1 mmmn | RRARR    # 439_D-AcrZHl9Ms
+VV-V _0 M+Vmw _0 VMV-mm=mw _0 M+mmv | AR    # 441_Y0XoiaTBlF4
+M+ _0 mmmpp _0 mm=mmmp _0 mmmn _0 M+M-pp | RRRRR    # 442_mY3u4mhaLQ0
+pmm _0 pmmp _0 M+p _1 Mmmmmn _1 MM-M- _2 mmmmmn | RRRRR    # 443_ze-4On3xEIY
+P _0 MM- _0 Mmm _0 Mm _1 mmmmmk | RR    # 444_YsuMIBAstmI
+vv _4 v _4 m _1 m _1 n _1 mmvn | RRRRR    # 448_9uzCpykM4Ko
+mmmn _1 pp _4 P+vpo _4 pp _1 mvmn _4 M+M+ | RR    # 449_AZJJgImteSQ
+# Otros episodios (video >= 450), también sin terreno: tienen más ruido (la tierra naranja a veces sale como madera), pero suman 230 niveles
+m=m= _2 m=mmn _0 mm= _1 m/m _0 m _3 ppppp | ARRAA    # 521_I0qLH6iqPOk
+mm=m= _0 mwmmn _0 mwmm _2 mwmwmw | RAAA    # 522_Gzw5k-RFI8E
+m=m=mmwm _0 n _0 pppn _0 m=mwmwmwmw _0 m=mwmwm=m | RAAA    # 524_TCWKhVrENyc
+P+ _0 pp | RAARA    # 526_r4us2Y0Z468
+n _0 P _0 P _0 mmmp _0 n _0 p=p=p= | AAARA    # 528_BPa8hAy3E8w
+mm=mm=n _0 mmmmm _0 r _0 mwmmmo _0 mmmmm= | RRRRA    # 529_vEV32J3wlZw
+n _0 m _0 P | RARA    # 530_buG1DkT1vvQ
+mmm=m=m _0 mmmmn _0 mmmmp _0 mm=m=mmo _0 mmmm=m | RRRAR    # 532_tv9tcXqO_L4
+m=m=m=mmw _0 mmmm=m= _0 mmmmmw _0 n _0 mmmmn | RRRRA    # 533_OytkqL8NMBw
+m=mmwm=m _0 vvn _0 mmwmmm _0 mmm=mwm _0 mmwmmm | RRA    # 534_gUP0LxHDr8E
+mm=mwm=m _0 mmmwm=m _0 mmmmn _0 mmmwm=m _0 mmmmmwr _0 mwm=mwmwn | AAAAA    # 535_RrCwhbVO1j0
+PM-mv=n _0 Vpvp _0 PP-M-P+ _2 pv=v=mn _0 Pvvv=v=n | RRAN    # 583_rCkYOejfWg8
+V+m=T _4 Vp _0 Mmm=n | RRAN    # 585_dtqawpZwbJQ
+r _4 mmn _3 MPP | A    # 590_yqhB4C69Rcc
+mmmp=r _0 Mpp _0 M _0 ppp _0 mmmmmm _0 mmmmn _0 n | RRARR    # 595_WY19Cm8Nvyk
+r _0 r _2 r _0 Pk | R    # 596_B2RnS3uEKZs
+Pppk _0 P+P-v=pp | AARRR    # 726_FfZ36jz9sEU
+pwpwpwp=ppw _0 MM-M-M- _0 MM-mm=n | AA    # 727_lOOmaOU91K8
+MV-m=mn _0 Mvm=n _0 v=mm=m=n _0 Tmm=mm _0 Mvm=n | RA    # 728_8r2fLISVgE8
+MM _4 p=pp _0 pppp _3 mmm=m=Tk _0 mmmTTn | RARA    # 729_N4YQ7hqCGQk
+V/v _0 vv=m _0 ppn _0 pn _1 mm=m=mn | RRARR    # 760_qRE-816CdcE
+vv=v _2 p _2 p _3 n _3 pp _0 mm _3 n _1 mm _1 n | RRRRR    # 450_8qoGDPHlvQE
+vv _2 pvmm _0 n _1 V _0 P+P-p=p=p= _0 V+V _0 ppppvp | RRRRR    # 451_IlDfUI8QSBE
+VvT _0 ppvk _1 M+ _1 Mmp=p=p | RRARR    # 452_QCHOoWVmyrM
+vv _4 Pp=p _1 T _3 P+Pppp _2 Ppp= | ARRRR    # 453_veeqrZgVxmc
+v _0 vvppmk _0 PV+ _1 MV-pvv=v _0 pvvv _0 PM- | RRRRR    # 454_jDQERl_WZ00
+v _4 p=ppmpp _0 PPppp _1 pk _1 pvvppp _0 Pvvp | RRRRR    # 455_-D2XukAD20k
+p _5 pvvvm _0 PV-V+vwp _0 Pp _0 M+vvvp | RRRRR    # 456_5L5-AudIx5s
+vn _1 pppmn _1 mmp=k _1 ppvvpp= _1 V+ | RRRRR    # 458_iyXM9dtrvsE
+v _4 vv _4 ppmmmv _0 pvvn _3 P+ | RRRRR    # 459_pa2UDEYVMW8
+mmvvv _0 vvvn _2 pk | RRRRR    # 460_b2_HJ3FXpdg
+n _1 r _0 pmn _1 mmmmmm _0 mmmmm=n _0 m=mm=m _0 m=mm=mpp _0 P _0 mmmppp _0 mmmmp | NA    # 461_0iIJWYRN0uM
+n _0 n _0 n _0 n _0 n _0 n _0 r _1 mmmmm _2 mmmmm | RR    # 462_C25WrVxs0g0
+m _0 r _0 P+vm=m=Tn _0 P+M-M-M _0 Vppvv _0 P+V-n | RRAN    # 463_Y9jzznvf1TQ
+mwm=mmm _0 M _0 Mm=pppn _0 MM-M-M- _0 m=mmmm | RRAN    # 464_gfMbCqv8-pQ
+ppppp _0 Mr _0 MM-MM- _0 Mv=mvn _0 Mv _1 vn _2 m=m=T | RRAN    # 465_58AMYcrAEDI
+r _0 VVVV-r _0 n _0 Vvvvmm _0 VV-VV-n _0 mmmm=m=m= _0 mppppp | RRAN    # 466_hQbvhKlRvAo
+n _0 n _0 r _3 m=m=mmm=m _0 MP- _3 r _0 MP-r | NNN    # 467__xoc0xSPgr8
+mmmo _0 m=m=mr _0 r _0 MT _0 MM-p _0 MM- | RRAN    # 468_jWlGmoqvcMA
+VV-MM _0 MVr _0 mwmvvn _0 mmvmm _0 MP _0 pmmmmm | RRAN    # 469__yvUmeSqm7U
+PP-P-M+ _0 MM+P- _0 VP _0 MMm=mn _0 pp | RRAN    # 470_BaM8ZlSotWA
+n _0 n _0 n _0 n _0 n _0 r _0 n _0 pppm _0 mmmpmr _0 mwmmpn _2 n | RRA    # 471_l5OsdlRKQjw
+pp _0 m=mm= _0 r _0 MM- _0 P _0 Mk _0 PM _0 mmmmmr | A    # 472_AQuYH4xjPUM
+n _4 n _0 n _4 r _1 n _1 M _2 n | RRAN    # 473_7Xa-czYCBYA
+n _0 MM-M- _0 Pn _0 PM-PP _0 Pmpppp _0 PP _0 ppr | RRAN    # 474_ByL3llHpOIc
+PMmmmn _0 M+M-Mn _0 MM-MM- _0 Pppp _0 PppTp=n | AR    # 475_Be7vm4hmfck
+pn _0 pn _1 pppo _1 PT _1 M | RRAN    # 476_7TSFO3TQPMY
+vvpk _1 vv _2 vvpmk _4 vvm _4 k _2 pmmo | A    # 477_PUBrr52GlsM
+p=pwpo _0 n _0 m _0 ppppmm _0 PM+ _0 MM- _0 M _0 ppppm | RRAN    # 478_E6klfXfiW3o
+m _4 mmm _1 n | NNR    # 479_c1A4bOUtBPU
+m _4 mm _0 mm _0 P+ | ARRR    # 480_PHk0pIR6Hgw
+Mmmmp _1 mm=m=mn _4 n _0 mmmpp _1 pk _2 mm | AAA    # 481_NJN-N2BR0rY
+m=mn _4 P | ARR    # 483_HxAgV-wwI3k
+p=pwmppn _0 n _1 p=pwppp _1 Pppppm _0 Ppp=n _0 mpppn | RRAN    # 484__y0QbUVI8kQ
+V _1 mm _0 ppp _2 vn _1 mmpp _3 m _0 n | AAAAA    # 485_TEwgZliNOB8
+P _2 pppp _1 pp _0 n _1 mppm _1 p | RRA    # 486_NJxvgSonlD4
+ppp _3 vv _1 m=m=vvn _0 mmn _1 m _4 m | A    # 487_A8Ac9HurADM
+n _0 mmmn _0 mmppo _1 m=mmmmw _0 MM-m=m=m= _0 MM- _0 mmmppo _1 mm | AAAAA    # 488_RjRv_iTaqcY
+n _1 pn _1 PP- _0 ppppn _1 ppp _1 ppp _2 p _1 pn | AAAAA    # 489_JUIh7HMwKUU
+M _0 MM-PP- _0 PP-mmw _0 mmmmmn _0 mn _0 P+P- _1 pppppn _2 mmm | AAAAR    # 490_20kMREJ0buU
+mpmmn _1 m=pmmm _0 Mm=mwmwm=m | A    # 492_4beX0TmWsGc
+T _4 VV _1 pwpn | RRA    # 493_qdg4kOuYqgQ
+m _4 p= _1 Pmp _1 pwp=n | AAA    # 494_w1RTHWIPyMs
+P+p _0 Mmmmmn _0 pppppp | RRA    # 495_MhemeM8Ivok
+vp=ppn _0 V+pp=pv=v _1 ppn _1 n | RR    # 496_vNMTexaCfOA
+T _4 Vn _0 MM-v | AAAAA    # 497_P4dwcIsUFeU
+m=m _4 pp=ppr _0 MM-mm _0 MM-m | RRA    # 498_QZqq5xmWHLg
+V+ppvn _1 P+ppvv _0 ppppo | RRA    # 500_gswKOB6jp4w
+m _4 mm _4 m _2 n | AA    # 501_RcM389SKr6k
+PMp _1 Mm=ppmn | RR    # 504_0rpT9pIwUOQ
+T _4 mpp _0 M+m=pn _1 n _1 p=p | R    # 505__cTKStsxnsE
+mmpmm _0 mm _0 mmmm _0 m=TTTn _1 mmmmmm | RRAR    # 506_OBCmkVtbfcg
+MM- _0 Mn _4 p _3 n _1 MM+P- | RRRRR    # 507_O8VM0nPRVck
+Mmmmmm _4 v _3 n _1 v _4 MM- | RRRRR    # 508_LUq5eFDqyIo
+mmm _4 m _2 n _1 m _4 P+vo | RRRRR    # 510_YtWx-WBmq40
+n _0 mmmmm= _0 mmm=m=m | AAAAA    # 511_G0_e_VWApFA
+k _0 MM- _0 VM _0 mmppp _0 M+mwpwmo _0 V+ _0 pmmmmm _0 m | RRRRR    # 512_Flqlfphckqw
+n _4 MMmmmm _0 MM-M- _0 m=m=mmmm _0 mmmmmm= _0 mmm=m _0 V | RRAN    # 513_QprPvXK84e0
+k _0 M+P+ _0 P+P- _0 mmmTT _0 mm=mmm | AAAA    # 514_G04-6psEK2I
+v _1 n _0 mmmmp _0 MMmmn _1 mm _2 n | RRA    # 515_DdIDKfkL8YM
+vn _4 vv _4 vvvmm _0 mmmmmm _0 M | RRRRR    # 516_AkMJMaxJq7w
+mmmmmm= _0 M+Mn _2 n _0 M | RRAN    # 518_ANWk2qMsTKQ
+Mmm _0 PPP+ _0 n _0 vpppp _0 mmmmm | RRRRR    # 519_EAf8uSynctg
+n _2 M _3 n _2 Pv | RRRRR    # 520_KuP-Oo1jydM
+m=n _0 Mmm | RRA    # 537_qjlf8kDWFSM
+pm=m=mm=p _0 Mmppo _0 pppppk _0 M+ _1 mm=m=T _1 n _2 mmmm _2 mmmm | R    # 538_msnJbOSRXNU
+mm _0 mmmmm _0 mm _0 mmmmmm= _0 n _0 m _1 m _1 mw _1 m | R    # 539_ErMpLjuSZCg
+m=m=n _2 m _2 M _2 M _0 mmppm _0 ppppp | RRA    # 540_kErmfibaW6o
+mpmmm/m _0 mmmmm _0 mm=m=m=mm _0 PPn _0 m=mmmn _0 m=m=m=TT _0 ppp | RRAN    # 542_Vgzvz3WXWMg
+pp _1 mm _0 m=v=n _0 mppvp=p= _0 Pp=p=p _1 pppppp | R    # 543_JTwrhkvmP4M
+mwmw _1 m _1 v _4 n _2 vmm _0 ppmppp | RRA    # 545_3JM0goW7yNQ
+MM- _3 mmm=m=mo _1 mmmn | A    # 546_2QNpIZzjM84
+MM- _0 P _0 pmm=n _0 ppmmmm= _0 MP- _0 mmmo _0 mmmmmm _0 mmmmmm | RRAN    # 547_1ARXj6tukRY
+p=p=pppp _0 pppppv= _0 vvvvvv _0 p _0 Pp _0 pppvv= _0 pppv=v=p _0 pv=v=p=p=n _0 PP-V | RRAN    # 553_3ofPMefoHcM
+pppppp _4 ppp=p _4 pppppm _0 n _0 Pp=mmpp | R    # 559_zity76Ojs_o
+pp=p=p _0 P+pp | RRA    # 560_itzcXVIPP-U
+m=m=m=ppn _0 MM _0 mmpmmm _4 m=m=ppm=m | RRA    # 562_5I7651y6zlU
+p= _0 p=mmmn _0 p= _0 Pn _0 pppppp _0 Mp=p=pTm | RRAN    # 566_xSXwn4y2cqI
+p=pmmm _0 pvvpm _0 Mvvvv _0 ppmwm=r _0 mppwm=mn _0 m | RRRR    # 568_RYHQ1ZPKos0
+pmpvv _1 TTpmmm _0 mmmm=mn _0 mmppmn _0 pp _0 pppmmm _0 pppmpp | RRA    # 570_WjwTW2ezdQc
+mmm _0 T _1 n _1 n _2 P _0 MP-pp | RAAAR    # 572_PYq4JrbODWo
+Pmm _0 Mmmn _0 M _1 V _0 vmv | RRAN    # 575_HVOFpq3ub0Q
+v=vvv _5 mmmv=vt _4 n | RRA    # 577_Sji4ecAVcdM
+mvv=v _0 mvv _0 pppp=p _0 mpppvp _0 P _0 mmppmm _0 mmmm=m= _0 mppmm _0 mppmn | AA    # 578__2b7OItdHns
+m=m=mmmp= _0 ppppp=p= _0 Pmm _0 Ppp _0 m _0 mm _0 pppppp _0 pppp=p=n _0 n | R    # 580_KPBNBPnygwo
+mvv=v=T _0 Vvv= _0 Vv=v= _0 Vmpo _0 n _0 mvvw | AAA    # 584_m3-jnJO_6Zg
+Mmpo _0 PP- _0 p=pp=pwpp _0 mppmm _0 PP _0 P+pm=m= _0 Tm=m= | RA    # 586_36gk6xzpeUw
+P _2 P+P-M- _0 MPP-p _0 Tppwppo | AR    # 588_FeahBI_uCno
+n _4 n _4 mn | RRA    # 589_4A35AYGmDOY
+n _0 n _0 r _0 VM _0 PV-v _0 Vv _0 VP | RRAN    # 591_-sE3F7xqHEQ
+MP-P-P _1 PP-Mp _1 r _0 r _2 pppp _0 pppppn _2 P | RRAN    # 592_qSskvTMZZ3g
+PM-M-mm=m= _0 n _0 vvvm=m= _0 M _0 P | A    # 593_LFaEPpy9TTQ
+mmppk _1 MM-m _0 Tvmmm _1 v=v=v _0 p _1 n | RRA    # 594_Hja4-0YRHdk
+MMM- _2 MM-m _0 mmmmm _0 Mn _0 mmmmk _0 mmpppp _0 pppppp | RRAN    # 597_1mLuPxwG4Us
+PM _0 ppp=p=p=n _0 pppp=p=p _0 mmpppn _0 MP-P-Mr _0 PM- _0 p=p=p=Tmm | RRAN    # 600_6VLsHB6kayM
+Mmm _4 Mmmmmn | ARAAA    # 602_7qqv621vfrw
+Pn _2 ppn _3 n | N    # 603_lHXr7BmnjRs
+Vn _0 vvvvv _4 n | AAA    # 604_Y0YZVC4CAAk
+Mmn _0 Mm _0 Mm _0 Mmn _0 mm | RR    # 605_PyyQhoI5nEA
+Pr _0 Pn _0 MM-pv _0 Mn _0 mppmn _0 mmmmmm= | ARAA    # 606_jGH2YC5rtJc
+P _0 mmmm=n _0 Mmmm=m=n _0 MM-r _0 P | RRAN    # 607_7lADfVBBSPU
+MM- _1 n _1 Mmm _1 MM-Mm _0 Mm | RRAN    # 608_3xfodvqAJTw
+vvn _0 mvvvv _0 mmmmr _0 mmmTr _0 vn _0 mmmr _0 mwmwm=mmp | AAARA    # 609_PXw5gNvYrIQ
+M _4 n _2 n _1 MP | RRAN    # 610_-MhlNqkWMnU
+ppp=pp=p= _0 P+vppp _0 PP- _0 pppvr _0 PP-P-P _2 Mpppp=p= | RRAN    # 611_RkAKEi9EDaA
+n _0 mmmm=m= _0 mmmmm _0 Mmmmmm _0 mmmm=m=r _0 mmm _0 mmmmmm _0 m _0 mmmmm | NRA    # 612_B7iXQwYINPc
+PM-m=m=p=r _0 ppmmmn _0 p=pwpwppp= _0 T _0 ppppp _0 MM- _0 vvwvwvwvwv= | A    # 613_ndlrCmFdYD4
+vvv=v=p _0 mmm=m=n _0 mmmp=p= _0 mmpv=n _0 pppmmn _0 m=m=mm=m=m _0 Vmm=n | A    # 614_SsobBOUogHs
+v _1 Pvv _1 m _1 pppp= _0 PMM- _2 pmmmmn _0 Mmmm=m=m | RRAN    # 615_60jbpy3sCT0
+n _0 PPPM- _0 n _0 Vvvvv _0 MM-MM-n _0 MV-mm | N    # 616_4PRCBR2wXmY
+pwpwp=pn _0 p=p=ppm _2 Mmppmp _0 p=pmv=m _0 n _0 mppmmv | R    # 617_jiP0ZIrGWd4
+ppvv=v=v _0 v _0 PV- _0 Pp=p=vvo _0 pvvn _0 pppppp _0 Vvppp | RRAN    # 618_gj-4yV9rocA
+MP-M-M _0 vv=v=vpn _0 PPmppm= _0 n _1 pvvn _0 Pmmppm= _0 mppppn _0 PM-Pm=pp | R    # 619_WficEo8W0BM
+MT _0 vpo _0 mmm _0 Pm/m _0 mmmppm _0 Mmmm=n _0 n | R    # 620_aIpFvr2y2lk
+m _1 p _2 pp= _0 T _1 m _2 mmn _3 m _1 m | RRRRR    # 621_fz3nyc_W57M
+m _1 mv=pn _1 mm _0 n _2 P _0 pmTp _2 m _2 n _1 pppn | RA    # 622_T0HT87l9LzI
+m=m=n _1 p=p=pp=vv _0 PP- _0 Pp=p=vv _0 vvvp=p=p= _0 MM- _0 pp=p=m=m=n | RRAN    # 624_Mkq2f6s1ej4
+v _1 mm _1 V _0 M _1 Pm _0 p=mn | A    # 625_NmPJ4qt-hvE
+M _0 m _0 mmmmn _0 Mmm=m=pp _0 mTT _0 pppppp _0 Vm _0 mmmmm | RRR    # 626_Ua8cJLcpzbw
+vvp=p=p= _0 m=mmmp _0 m=mpp _0 v _0 vn _0 ppmmn _0 Mvpm= | RRA    # 627_11qxSwsw9BQ
+ppn _0 Pvv _0 VP-P-P _0 Pp=pp _0 m=mmm=m=n _0 p=p=p=ppm _0 mmmppp _0 PP-Pm=m=p | A    # 628_6kfRrNf5zkI
+MM- _0 n _0 mm=m=ppp/m _0 mmm=m=pp _0 Mmmmw _0 mmvvmn _0 P _0 n _0 n _0 n | AA    # 631_6u8OBmspU_w
+mmm=mmwm _0 mwmwmwm=m= _0 mwmwmwm=m _0 M _0 M _0 MM- _0 mmmppn | AAAAA    # 633_Wn3FAiGgbHU
+mwmwmm=m _2 mm=m=m=mp _0 Pppppm _0 PP-M- _0 Pmn | AAARA    # 635_itqqKd2vSdY
+mm=mwmwmwm _0 mwmwmwmwm=/m _0 mwmwmwmwm= _0 r _0 mmmpwpw _0 mmwmwmwm= _0 mm=m=m=po | AAAAA    # 636_IPgWaObVyh4
+n _0 pn _0 ppppp _0 ppTTpwn _0 MM _0 Pm _0 mmppp=p= _0 p=pwp=p=pn | RAAAA    # 637_mXBPxz9hBuc
+mwmwmwmwmw/m _0 mwmwmwmwm _0 mwmwmwm=m _0 mmmmr _0 mmm _0 M | AARAA    # 639_2nt6tDBFsQs
+mwmwmwmn _0 r _0 mwmwmwmwm _0 mwmwmwmwn _0 mwmwmwmwm | ARAAA    # 640_H7LRkh5RBQ4
+mwmwmwmwmw _0 n _0 mwmwmwm=n _0 mmmmmm _0 mmpmpp _0 MM-M-r _0 m=mwm=p=pm= _0 mmmmm=m | AARAA    # 641__7SRSAb3tPs
+m=mmwmwmwmw _0 p=pp=pm _0 MM- _0 po _0 ppwpwp=pm _0 n _0 mmmm _0 p=po _0 ppp | ARAAA    # 642_FIJnjH3EwSc
+mwm=pvn _0 mmvvv _2 Ppv _0 V _0 n _0 mmmm | RAAAA    # 643_3LPmbm5NIn4
+m=mwmwmwm _0 mwmwmwm=m _0 mwmwmmm _0 P _0 mm=mmmm _0 p _0 mmmmmn _0 mmm=mmm | AAAAA    # 644_E4mrr9HqrgY
+m=mppm _0 MM _0 Vpp _0 n _0 P _0 mmTvt | RRRAA    # 645_KQ8F9qPmaL4
+mm=m=m=m _0 ppppo _0 ppmmmm= _0 Mmmm=m _0 Mmmm= _0 ppppp _0 mmTmmn _0 pppmm _1 mmmm | AAAAA    # 646_BoSHYRPWm8k
+m _0 mmm=mmw _4 pppppn _4 TT _4 mm | AAAAA    # 649_1Ccy1Hlk0f0
+m=m= _4 Tmm _4 pvT _1 v=v=n _2 m _4 Tpp | AAAAR    # 650_S_H6al77uEU
+pn _1 mmmn _0 mTmm _1 mmmm _1 Mmmmmm _0 MV _0 mmm | AAAAA    # 651_XvOwyDWyqRY
+MV _0 mmmmvv _1 mp _1 M _0 m=mmmn _0 T _3 m | AAAAA    # 653_vc5oIFHkhlU
+Vvm _1 pp _1 n _4 mmm=m=mm _0 mmmmm | AAAAA    # 654__o0UtTU2N7A
+mwmwmwmwmw _0 mwmwmwmwmw _0 mwmwmwm=m _0 mwmwmwm=n _0 mmmmmm _0 V | AAAAA    # 655_pd7o1Mxmces
+m _0 m=m=vvo _0 TT _0 VV- _0 mvvvvvt _0 V _0 m=m=m=pp _0 vn | AAAAA    # 656_R-Iwee4r5g4
+m _0 mm=TTm _0 MMM _0 mn _0 n _1 m _1 mm=mmT _0 M | AARRA    # 659_P7cmhEox8Pc
+mwm _0 mw _0 m=m= _0 mwmmmn _0 mmmm=n _0 mmm=m | AAAAA    # 660_G_ffJZ1WmKQ
+mmmmmn _0 M _0 r _0 mwmmmm _0 mwmwmwmwm _0 mm=mwmwmw | RRA    # 661_r12T8uLBcrg
+m _2 M _0 Mmn _0 M _0 m=mo _0 TT | AAAAA    # 662_bXaJ5SMntvw
+m=m= _0 MM-mm _0 MM-M-M _0 MM- _0 mmmm=m=n _0 ppmmm=n | AARAA    # 663_mEU2-wR2TN8
+mm=m=m=m=n _0 mmmmm _0 mmmmm _0 mmmmmm _0 mmmmm _0 mmmmmn _0 mmmmm _0 mmmmm _0 mmmmmm _0 mmmmm _0 mmmmmm | AAAAA    # 664_wy-2FjnFmeE
+mwmwmwmwm= _0 pp _0 v _0 mm=m _0 m=m=mn _0 vvvvvv _0 p _0 mm=mr _0 vvvvv _0 n _1 mmmm _1 mm=mm | AARAN    # 665_k-ovGNxpipE
+m _0 MM-mm _0 Mn _0 Mmm=m=m=po _0 MM-MM _0 MM- _0 m=mmwmwm=m | AAAAR    # 666_ncCaxXqCf-w
+mmmmm _0 pmmvn _4 Vmmmv _0 pvvvm _4 v= | AAAAA    # 667_Foqw1EWlzLE
+m _0 mpm _0 Mmm=mm _0 mmvvvv _1 mn _1 mmvvvv _1 m _1 mmmmmm | ARA    # 668_Zlv3yFdRQZM
+mwmwmwm= _0 mwmwmwm= _0 p _0 mm _0 pp _0 mmmpmm _0 mmmmTn _0 mm=mwppmw _0 mmm _0 mmm _0 mmm _0 mmm _0 mmm _0 mmm | AAAAA    # 669_H_7bgfzbn24
+MMM- _0 m=m= _1 mmm _0 Tmm=mmn _0 MM-m _0 Vvv _3 n | AARAA    # 670_kKP28N7PFXY
+mwm=mmp _0 Mmmm= _0 mmmmmm _0 Tpk _0 pv=vwvwvwvw _0 mo _0 mmmmp _0 M _0 v=vwvwvwvn | AARAA    # 671_kt9DM9-s8zQ
+m _0 M _0 mpmm _1 n _1 p _1 n _2 n _2 m _2 p | ARAAA    # 672_1kHDncwwFlI
+mmmmm _0 ppppn _0 M _0 mwm=mv _0 n | ARAAR    # 673_c_TMIXhLhBM
+mwm= _0 m=m _0 MM- _0 MM- _0 ppT _0 p _0 mpmmn _0 ppn _0 pp _0 p | AAAAA    # 677_zFda7xGiLGk
+ppppvp _3 mm=vp= _0 pp _4 ppm _4 n _0 pp _1 pn _2 n | AA    # 678_DlbwyEuoXyE
+mmm=m=p _0 mpo _0 n _0 p=pp _0 m=m _0 mm _0 vv _0 mmmmm _0 n _0 p=p= _0 n | AA    # 679_8QX1alcQzRE
+mmmpp _0 ppppppw _0 mn _0 pppppp _0 v _0 vppp _0 pppppp _0 mppppT _0 pppppp _0 pp=pwpwpp | RA    # 680_RT00ZMQ46Hg
+pk _2 n _3 n _4 ppwpwppn | RRAN    # 681_CHJxtK36ssM
+p=pwpwpwpwn _0 mpp _0 ppwpwp=pp _0 Pp=pwp _0 n _0 pwppp _0 pwp= _0 pwpwpwpwpwpw/m _0 pwpwpwpwpwpw | R    # 682_MQSbcjtAbV4
+pwp=p _2 mmn _0 mmwm _4 n _4 po | A    # 683_y0BJFKFLKy0
+vwvwvwm=mw _0 vwvwvwmn _0 vwvwvwm=m= _0 n _0 T _0 ppo _0 T _0 pw _0 n _0 vv | AAA    # 684_o9VbB4axNHo
+p=pwpppp _0 ppwp=ppp _0 pwpw _0 mmmmp _0 r _0 mmppm _0 p=pwpppp | A    # 685_nP5Jhg2pV24
+ppppppw _0 pmpppp _3 pwpmwpmwp _1 n _1 pmwpmwpp _4 pmppmp _0 M | RAR    # 687_d9oI2NVMmF0
+ppmmn _0 pmmwmp _0 pppm=n _0 pmmwmp _0 ppmmn _0 ppm=mpp | RA    # 689_P7OhsBekHzk
+PM-Mpm _1 pmpmpm _4 n _3 T _3 T _4 mmn | RRAN    # 690_aUQHYlcksuc
+m _0 MM-mm _0 ppmmmm _0 pppmwmp _0 n _0 mwmppm _0 m=m=m=ppn _0 n _0 ppmwppp _0 mm=m _0 ppmppp | A    # 691_sdXLH4OoLjA
+m= _2 mmm _0 n _0 mm _0 m _0 m=n _0 pp _1 m=m=mmn _0 mmmm | A    # 692_u2UhGAdUwnM
+pppppp _1 n _1 Pppppn _0 pppppn _2 pppppn _2 ppp _2 pppppp _2 r _2 ppppp | RA    # 693_XgUHMXd1hIQ
+vn _3 v _4 v _2 n _4 v | A    # 694_Qd_DgpRrTms
+m=m=mn _0 mmmmwmwn _0 mmmmm=m _1 v _0 vw _0 vm= _2 mmmm=mn | RRA    # 695_F61sA9_2bHU
+ppppp _2 pppp _0 ppppp _2 n _4 n _1 m=m=mm=m=m _0 mmm _4 n | RRA    # 696_vP_08Br5kS0
+ppn _1 pp _1 ppT _2 pppp _1 ppp _1 ppppT _0 ppp _2 p _2 n | R    # 697_Yxbv_NYsP2k
+n _4 pppppp _1 ppppp _4 pp _4 pppn _4 p | R    # 698_zBSc7aLiUqQ
+p _1 ppp _1 n _1 ppp _1 p _1 p _1 mmm=m _0 mm=m=mm _0 mm=m= | RRA    # 699_CbsZZqnm5e4
+n _1 V _4 v=v=v= _4 vvv | RRA    # 700_HdSvQf1gxM4
+pppp _1 ppn _1 pppppp _1 ppn _1 mn _1 T _2 T _2 m _1 m _2 v | RRR    # 701_3eDI7FZxjao
+po _1 m=pw _1 Mpm=m=n _1 ppmmp _3 v _3 n | R    # 702_Bh3vRN58xMA
+m=m _0 n _0 n _0 n _0 n _1 n _1 n _1 T _0 T _0 r | R    # 703_9B_vKolhqEw
+p=pwpwp=pp _0 PP-ppn _0 n _0 p=pwpwpwpwn _0 mm _0 vv=vv= _0 vwvvwppo _0 P+ | R    # 704_udb8wYE0kQM
+n _4 m=mwm=mk _4 mm | R    # 705_Tr_r_FFEX1E
+n _4 n _4 mmm _4 mm=m= | RRA    # 706_YCQ3Ik2BdR0
+vvvvv _0 vvvvn _0 vv | RRRR    # 707_qSt1pBiB550
+ppppm _1 pppp _2 pp=pp _2 k _2 n _2 p _2 n _2 m _2 m | R    # 708_O0O9UjIk-a4
+vwvwv= _0 pp=p=p= _4 v _2 n | RNN    # 710_cl5no3y0Nk0
+ppT _0 pn _4 T _1 pwpppw | R    # 711_raXslU3Ming
+p=pwpwpwp= _0 v=vwv _0 p=pwpwpwp=p _0 p=ppwpwp= _0 p=pwpwpwp=p _0 p=pwpwpwp= _0 Ppp _0 n _0 p=ppwpwp=p= | RRA    # 713_BdE-itusAUg
+ppppp _0 n _0 pppppp _0 PP-ppr _0 P _0 n _0 pppp | RRAN    # 714_FXmKYGKGu3o
+vwv=vv= _0 vwv=vwvv _0 vv _0 pwpwp=v _0 pwpwp=n _0 pppppn _0 PP- | R    # 716_C5j_L8MH1nw
+vv _2 ppppn _2 T _5 Ppppp | RRA    # 719_Amu2_iS50_I
+v _0 vp _0 pppppp _0 vv _0 pppppp _0 T _0 pppppp _0 n _0 pppppp _0 T _0 pppppp _0 pppppp _0 n _0 pppppp _0 pppppp | RRA    # 720_4AdjswVP8Gw
+pppppp _0 ppppp _1 pppp _1 pppp _0 pppppn _1 PP- _1 pppppp _1 pppppp _1 P | RRA    # 721_qVRB-up-Jcc
+ppp _4 n _4 n | RRA    # 722_7jmoDBGJygs
+n _4 mmmo _6 vo _2 v=v= | NR    # 723_uRpqVINuHmc
+ppp _0 n _0 ppp _0 pp _0 vvo _0 vvv _0 pn _0 vwvwv=v | NN    # 724_CHl0iB7w27A
+n _3 n _4 n | RRA    # 736_QfGWAPFzjYA
+pp=p=p=pwpw _1 n _1 vv _2 vn _2 n _2 v _2 v _0 n _2 v | RRAN    # 744_rZooR7j60r4
+m=mm= _0 mpmm _0 PMppmwm _0 PTpp=pmw _0 ppmmr _1 ppT | RRAN    # 752_SMeZXceS7vw
+MP- _1 T _4 n _1 mmmmo _0 mmTpn | RRA    # 753_WM0E0e31zxQ
+mmmmr _0 MM-Mmm= _0 mmmn _0 pppppn _0 M _0 r _0 Mmm=m=n _0 mmmm=m=n | RRRRR    # 755_kFoHDMk9x10
+pwp=pp=k _0 P+pppT _0 P+P-P+M- _0 pk _0 p=p=p=p _0 pwpwpwpwn | AA    # 756_0QBziNHmanM
+M+mmmwmw _0 pk _0 Vm=mmt _0 M+m=mm _0 mpppp=pw _1 mm=m=mmm= _1 k | RRAN    # 759_A3lFGHjwI6c
+M+p _1 Mmmmmk _1 MM-M- _2 mmmmmn | RRRRR    # 761_FWdiHeNtgl0
+mvm=m=vv _0 m=m= _0 PP-r _0 PP-Pr _0 PM+ _0 m=m | R    # 763_9dJQmiLIBqc
+ppmmmn _1 pmm _0 MM-M _0 mmmmm _0 M+PM- _4 m | RRAN    # 766_9js7TUHPb-E
+T _4 n _4 n _4 n | RRA    # 768_ErfpU_xzGYo
+m=m=m=m=m= _0 mm=mmwm _0 MM-mmn _0 T _0 n _0 mmmpp _0 Mmv=pmm | RRRRR    # 769_RcdOhuOr8gQ
+m=m _0 m= _2 m=mmmn _0 m=pppm | AAAAA    # 770_WSeS3H7DqLo

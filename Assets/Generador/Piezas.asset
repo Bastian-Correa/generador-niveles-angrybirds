@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d6bbb90355ff804589058d2e7dbf641, type: 3}
+  m_Name: Piezas
+  m_EditorClassIdentifier: Assembly-CSharp::PiezasNivel
+  casitaVidrio: {fileID: 3092807394271054012, guid: 48635a3b4e4e51b418062e73d2eb7fb3, type: 3}
+  casitaMadera: {fileID: 5697687718621164042, guid: cfec7b000b76206409ea16fbfdcd5aef, type: 3}
+  casitaPiedra: {fileID: 7907166101966018949, guid: 635254ca144378247b8af9a996fe1f7c, type: 3}
+  cuboVidrio: {fileID: 693556194414132630, guid: e9d1d76aecc25cd44bd356e4e92fd6b0, type: 3}
+  cuboMadera: {fileID: 8944156250006498830, guid: bb5a861ce14177d4ea2b7f4f167fab65, type: 3}
+  cuboPiedra: {fileID: 5315089087636985465, guid: d3e84c9038c8a624c8cdbbdd05ce5d04, type: 3}
+  tablaVidrio: {fileID: 384926813233413393, guid: 01bcc5593f9a4ec99dcd50115d8da2cd, type: 3}
+  tablaMadera: {fileID: 1153186810198239513, guid: f29290ca206540e1a45a413c8269cc45, type: 3}
+  tablaPiedra: {fileID: 5536833474898926181, guid: 77adb5bb02104788931cd9141170e58a, type: 3}
+  anchoVidrio: {fileID: 3977339024085318351, guid: cd9f0db8b5864ebbb92f0dac7a17450c, type: 3}
+  anchoMadera: {fileID: 9048908675078365431, guid: f9e81ca01d874c57a433b47b8e8362c9, type: 3}
+  anchoPiedra: {fileID: 2323283013040893405, guid: e10541e2f631478c9a21b5a2106b48bd, type: 3}
+  bolaVidrio: {fileID: 2609102825556971206, guid: 02666cb9c72b467a8fcf7747fbc8c43b, type: 3}
+  bolaMadera: {fileID: 7960706022747620811, guid: ca44eb46d96c4bac906e4c4a4848cf25, type: 3}
+  bolaPiedra: {fileID: 7589537655996433567, guid: d24b76c7c853408798bc32d549f67a6e, type: 3}
+  triVidrio: {fileID: 6079613175629143935, guid: 11bac4c0d8b341af8b7beec862e6a069, type: 3}
+  triMadera: {fileID: 8556447487765129154, guid: b593c69f246a482885d06a470ccd2a2c, type: 3}
+  triPiedra: {fileID: 5353971668270805233, guid: 4fdb713592ef4374a69b762e4f399683, type: 3}
+  marcoVidrio: {fileID: 8494367573950087943, guid: 2cace8c93fee4ad696029501c93e150c, type: 3}
+  marcoMadera: {fileID: 6237612913981455964, guid: a8b33bb547b0489fa2e076be61cda2a6, type: 3}
+  marcoPiedra: {fileID: 8467931169168962448, guid: f5e66bd3dd83440cbad7b22984c7b49e, type: 3}
+  triHuecoVidrio: {fileID: 8219523578851549065, guid: 4cce86ed47cf4eb9969d646ee1bdc148, type: 3}
+  triHuecoMadera: {fileID: 9176353623361677244, guid: 21b5f719aedc4fbab202d2116dbd8d83, type: 3}
+  triHuecoPiedra: {fileID: 5289392187993793959, guid: a6906053e6d44ea885f08571ce9bb690, type: 3}
+  tnt: {fileID: 8944156250006498830, guid: d5e4657ca752b0845b07ab9832d5ac3b, type: 3}
+  cerdo: {fileID: 8629977591053493729, guid: a5f4dcc1837056c40938df059e0044d7, type: 3}
+  cerdoCasco: {fileID: 7000354421744767773, guid: 35e54c69fc69fe6498041d95d1276cea, type: 3}
+  cerdoRey: {fileID: 2102825397724906908, guid: 63210228dc7200a4f909424a92c38d9c, type: 3}
